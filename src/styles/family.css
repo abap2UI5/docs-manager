@@ -1,0 +1,187 @@
+/* Shared project navigation. Each site ships its own copy. */
+.family-switch {
+  display: flex;
+  align-items: center;
+  height: 64px;
+  margin-right: auto;
+  color: var(--family-ink);
+  font: 650 15px/1.5 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.family-switch::before {
+  content: "/";
+  margin: 0 20px;
+  color: #aab4c3;
+  font-size: 21px;
+  font-weight: 380;
+}
+.family-switch > button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.family-switch > button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--family-red);
+}
+.family-switch svg, .family-bar svg {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.family-switch > button svg { width: 16px; height: 16px; }
+.family-switch:has(:popover-open) > button svg { transform: rotate(180deg); }
+.family-switch:has(:popover-open) > button,
+.family-switch > button:hover { color: var(--family-red); }
+.family-panel {
+  position: fixed;
+  inset: 72px auto auto max(16px, calc((100% - 1140px) / 2 + 157px), calc(4.5% + 157px));
+  margin: 0;
+  padding: 7px;
+  width: min(244px, calc(100vw - 32px));
+  max-height: calc(100dvh - 88px);
+  overflow: auto;
+  color: var(--family-ink);
+  background: var(--family-bg);
+  border: 1px solid var(--family-line);
+  border-radius: 14px;
+  box-shadow: 0 14px 36px #101b3324, 0 2px 6px #101b3309;
+  font: 550 14px/1.5 Inter, system-ui, sans-serif;
+}
+.family-panel a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.family-panel a:is(:first-child, :nth-child(4), :nth-child(6)) { margin-bottom: 10px; position: relative; }
+.family-panel a:is(:first-child, :nth-child(4), :nth-child(6))::after {
+  content: "";
+  position: absolute;
+  inset: auto 7px -6px;
+  border-bottom: 1px solid var(--family-line);
+}
+.family-panel a:hover, .family-panel a:focus-visible,
+.family-panel a[aria-current] {
+  color: var(--family-red);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.family-panel a[aria-current] { font-weight: 650; }
+.family-panel svg { width: 18px; height: 18px; }
+.family-panel svg:last-child:not(:first-child) { margin-left: auto; }
+.family-switch :focus-visible { outline: 2px solid var(--family-red); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .family-switch { font-size: 13px; }
+  .family-switch::before { margin: 0 9px; font-size: 16px; }
+  .family-switch > button { gap: 3px; }
+  .family-panel { left: 4.5%; }
+}
+
+.family-bar {
+  --family-ink: var(--ink);
+  --family-bg: var(--bg);
+  --family-red: var(--brand-strong);
+  --family-line: var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  box-shadow: 0 1px var(--line);
+}
+.family-inner {
+  width: min(91%, 1140px);
+  height: 64px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+}
+.family-inner .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font: 750 19px/1.5 Inter, system-ui, sans-serif;
+  letter-spacing: -.7px;
+  text-decoration: none;
+}
+.family-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font: 550 14px/1.5 Inter, system-ui, sans-serif;
+}
+.family-links a { color: var(--text); text-decoration: none; }
+.family-links a:hover, .family-links a[aria-current] { color: var(--brand-strong); }
+.family-links .family-action {
+  background: #c93043;
+  color: white;
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-weight: 650;
+}
+.family-links .family-action:hover { background: #a82236; color: white; }
+.family-tools {
+  display: flex;
+  border-left: 1px solid var(--line);
+  padding-left: 22px;
+  gap: 20px;
+}
+.family-menu, .family-close {
+  display: none;
+  background: transparent;
+  border: 0;
+  padding: 9px;
+  color: var(--ink);
+  cursor: pointer;
+}
+/* A fragment menu closes when the reader follows a section link, even
+   without scripting. The same links form the desktop navigation. */
+@media (max-width: 875px) {
+  .family-links { display: none; }
+  .family-menu, .family-inner:has(#family-pages:target) .family-close { display: block; }
+  .family-inner:has(#family-pages:target) .family-menu { display: none; }
+  #family-pages:target {
+    display: grid;
+    gap: 0;
+    position: fixed;
+    top: 72px;
+    right: 4.5%;
+    padding: 7px;
+    width: min(244px, 91vw);
+    max-height: calc(100dvh - 88px);
+    overflow: auto;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px #101b3324;
+  }
+  .family-links a { padding: 10px 12px; }
+  .family-tools { border: 0; padding: 0; gap: 0; }
+}
+@media (max-width: 600px) {
+  .family-inner .brand { font-size: 16px; gap: 6px; }
+  .family-inner .brand img { width: 25px; height: 25px; }
+  .family-menu, .family-close { padding: 8px 0 8px 8px; }
+}
+@media print { .family-bar { display: none; } }

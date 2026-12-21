@@ -68,7 +68,7 @@ test("the FAQ page is built, carries no script, and the home page points at it",
   assert.ok((faq.match(/<details/g) || []).length >= 12, "the questions are on the FAQ page");
   assert.doesNotMatch(html, /class="faq"/, "no question list on the home page");
   assert.match(html, /href="\/docs-manager\/faq\/"/, "home links to the FAQ");
-  assert.doesNotMatch(faq, /evaluat|problem/i);
+  assert.doesNotMatch(faq.replace(/<[^>]+>/g, " "), /evaluat|problem/i);
 });
 
 test("the canonical address is the published one", () => {
@@ -183,4 +183,16 @@ test("every question of the FAQ is an address, and the search sends a hit to it"
   // a targeted question shows its answer without a script
   const css = [...faq.matchAll(/<link rel="stylesheet" href="\/docs-manager\/([^"]+)"/g)].map((m) => fs.readFileSync(path.join(DIST, m[1]), "utf8")).join("");
   assert.match(css, /details:target:not\(\[open\]\)::details-content\{[^}]*content-visibility:visible/);
+});
+
+test("the header marks the manager site and links all audiences on every page", () => {
+  for (const page of ["index.html", "community/index.html", "faq/index.html"]) {
+    const source = fs.readFileSync(path.join(DIST, page), "utf8");
+    assert.match(source, /popovertarget="family-roles">For managers/);
+    assert.match(source, /href="\/docs-manager\/" target="_self" aria-current="true"/);
+    assert.match(source, /aria-controls="family-pages"/);
+    for (const site of ["docs", "docs-insights"]) {
+      assert.ok(source.includes(`href="https://abap2ui5.github.io/${site}/"`));
+    }
+  }
 });

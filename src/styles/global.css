@@ -65,7 +65,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--bg); color: var(--text);
@@ -84,39 +84,6 @@ code { font-family: var(--mono); font-size: .9em; }
 
 .skip { position: absolute; left: 12px; top: -60px; z-index: 20; padding: 8px 14px; border-radius: 8px; background: var(--brand); color: #fff; }
 .skip:focus { top: 12px; }
-
-/* ---- the header: the mark, the sections, one action -------------------- */
-.top {
-  position: sticky; top: 0; z-index: 10;
-  background: var(--header-bg);
-  backdrop-filter: saturate(1.4) blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 60px; }
-.mark { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
-.mark img { width: 28px; height: 28px; }
-.nav { display: flex; align-items: center; gap: 4px; order: 2; }
-.nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
-.top-actions { display: flex; align-items: center; gap: 10px; order: 3; margin-left: auto; }
-/* the second row: the sections of the current page */
-.subnav { border-top: 1px solid var(--line); background: var(--bg); }
-.subnav .wrap { display: flex; flex-wrap: nowrap; gap: 2px; height: 42px; align-items: center; overflow-x: auto; scrollbar-width: none; }
-.subnav .wrap::-webkit-scrollbar { display: none; }
-.subnav a { flex: none; padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; }
-.subnav a:hover { color: var(--ink); background: var(--bg-alt); }
-.icon-btn { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--muted); }
-.icon-btn:hover { color: var(--brand); border-color: var(--brand); }
-.icon-btn svg { width: 18px; height: 18px; }
-.nav a { padding: 6px 10px; border-radius: 8px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }
-.nav a:hover { color: var(--ink); background: var(--bg-alt); }
-.top .btn { padding: 0 14px; line-height: 36px; font-size: 14px; }
-@media (max-width: 1060px) {
-  .nav { order: 4; flex: 1 0 100%; margin: 0 -24px; padding: 0 20px 8px; overflow-x: auto; scrollbar-width: none; }
-  .nav::-webkit-scrollbar { display: none; }
-  .nav a { flex: none; }
-  html { scroll-padding-top: 150px; }
-}
-@media (max-width: 620px) { .nav { margin: 0 -16px; padding: 0 12px 8px; } }
 
 /* ---- buttons ------------------------------------------------------------ */
 .btn {
@@ -326,7 +293,7 @@ code { font-family: var(--mono); font-size: .9em; }
 
 /* the objections */
 .faq { margin-top: 0; }
-.faq-group { scroll-margin-top: 130px; }
+.faq-group { scroll-margin-top: 12px; }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary {
   display: flex; justify-content: space-between; gap: 20px; padding: 22px 4px;
@@ -490,7 +457,7 @@ code { font-family: var(--mono); font-size: .9em; }
 .foot a:hover { color: var(--brand); text-decoration: underline; }
 
 @media print {
-  .top, .skip, .foot { display: none; }
+  .skip, .foot { display: none; }
   .hero { background: none; color: #000; padding: 0 0 24px; }
   .hero h1, .hero .lede { color: #000; }
   .faq summary::after { display: none; }
