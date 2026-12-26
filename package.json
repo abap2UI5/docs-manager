@@ -16,6 +16,6 @@
     "check": "npm run build && npm test"
   },
   "devDependencies": {
-    "astro": "7.3.8"
+    "astro": "7.5.3"
   }
 }
