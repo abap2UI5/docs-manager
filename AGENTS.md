@@ -82,7 +82,7 @@ npm run check    # build + test, what CI runs
   700px a row becomes a card and the cell shows its column name. The test
   refuses a `<td>` without it.
 - **Toolchain:** Node 22 (`.nvmrc`, `engines`), every dependency pinned
-  exactly (astro 7.3.8), actions pinned to commits.
+  exactly (astro 7.5.3), actions pinned to commits.
 - **The one place for decision makers.** The manual (abap2UI5/docs) is for
   developers and links here; what used to be its Evaluate page, Who Uses and
   References lists lives on this page only, and its old addresses redirect
